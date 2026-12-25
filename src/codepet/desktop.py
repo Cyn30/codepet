@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 try:
     from PySide6.QtCore import Qt, QTimer
-    from PySide6.QtGui import QAction, QCursor
+    from PySide6.QtGui import QAction, QCursor, QIcon
     from PySide6.QtWidgets import QApplication, QDialog, QMenu, QMessageBox, QSystemTrayIcon
 except ImportError as exc:  # pragma: no cover - optional desktop dependency
     raise SystemExit("Install desktop support with: pip install -e '.[desktop]'") from exc
@@ -43,7 +43,7 @@ class CodePetApplication:
 
     def _configure_tray(self) -> None:
         self.tray.setToolTip("CodePet")
-        menu = QMenu()
+        menu = QMenu(self.dashboard)
         home = QAction("Open CodePet Home", menu)
         home.triggered.connect(self.show_dashboard)
         menu.addAction(home)
@@ -75,7 +75,9 @@ class CodePetApplication:
             for index, pet in enumerate(self.household.pets)
         ]
         if self.overlays:
-            self.tray.setIcon(self.sprites.frame(self.household.active_pet).scaled(32, 32))
+            icon = QIcon(self.sprites.frame(self.household.active_pet))
+            self.tray.setIcon(icon)
+            self.dashboard.setWindowIcon(icon)
         self._apply_visibility()
 
     def adopt_pet(self) -> None:

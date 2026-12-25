@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from html import escape
 
-from PySide6.QtCore import Qt, QThread, QUrl, Signal
+from PySide6.QtCore import Qt, QThread, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QApplication,
@@ -25,6 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .animation import CLIPS
 from .auth import (
     AuthenticationError,
     DeviceAuthorization,
@@ -33,6 +35,7 @@ from .auth import (
 )
 from .catalog import FOODS
 from .domain import BREEDS, MAX_LIFESPAN_DAYS, MAX_PETS, MIN_LIFESPAN_DAYS, Household
+from .sprites import SpriteSheet
 
 
 class DeviceFlowWorker(QThread):
@@ -56,12 +59,23 @@ class AdoptionDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("Adopt a CodePet")
         self.name = QLineEdit("Byte")
+        self.name.setMaxLength(24)
+        self.preview = QLabel()
+        self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.preview.setFixedHeight(144)
+        self.preview.setStyleSheet("background: #fff3d9; border-radius: 12px")
+        self.sprites = SpriteSheet()
+        self.frames = []
+        self.frame_index = 0
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self._tick)
         self.species = QComboBox()
         self.species.addItems(BREEDS)
         self.breed = QComboBox()
         self.lifespan = QSpinBox()
         self.lifespan.setRange(MIN_LIFESPAN_DAYS, MAX_LIFESPAN_DAYS)
         self.lifespan.setValue(365)
+        self.breed.currentTextChanged.connect(self._preview)
         self.species.currentTextChanged.connect(self._update_breeds)
         self._update_breeds(self.species.currentText())
         form = QFormLayout()
@@ -70,10 +84,35 @@ class AdoptionDialog(QDialog):
         form.addRow("Breed", self.breed)
         form.addRow("Lifespan in days", self.lifespan)
         adopt = QPushButton("Adopt")
+        self.name.textChanged.connect(lambda text: adopt.setEnabled(bool(text.strip())))
         adopt.clicked.connect(self.accept)
+        self.setMinimumWidth(330)
         layout = QVBoxLayout(self)
+        layout.addWidget(self.preview)
         layout.addLayout(form)
+        layout.addWidget(QLabel("Play offline or connect GitHub later."))
         layout.addWidget(adopt)
+
+    def _preview(self, breed: str) -> None:
+        if not breed:
+            return
+        pet = Household().adopt("Preview", self.species.currentText(), breed, 365)
+        clip = CLIPS["idle"]
+        self.frames = [self.sprites.frame(pet, "idle", i) for i in range(clip.frame_count)]
+        self.frame_index = 0
+        self._tick()
+
+    def _tick(self) -> None:
+        self.preview.setPixmap(self.frames[self.frame_index])
+        self.frame_index = (self.frame_index + 1) % len(self.frames)
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self.timer.start(CLIPS["idle"].frame_duration_ms)
+
+    def hideEvent(self, event) -> None:
+        self.timer.stop()
+        super().hideEvent(event)
 
     def _update_breeds(self, species: str) -> None:
         self.breed.clear()
@@ -270,7 +309,7 @@ class DashboardWindow(QMainWindow):
         pet = self.household.active_pet
         self.coins_label.setText(f"<b>{self.household.coins} coins</b>")
         self.pet_summary.setText(
-            f"<h2>{pet.mood_emoji} {pet.name}</h2>"
+            f"<h2>{pet.mood_emoji} {escape(pet.name)}</h2>"
             f"<p>{pet.breed} · Level {pet.level} {pet.stage}</p>"
             f"<p><b>XP</b> {pet.xp}/{pet.next_level_xp} &nbsp; "
             f"<b>Bond</b> {pet.bond} ({pet.bond_rank}) &nbsp; "
