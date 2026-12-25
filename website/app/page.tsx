@@ -26,7 +26,7 @@ export default function Home() {
           <p className="lede">An original desktop companion that naps, wanders, plays, and grows with your real GitHub progress.</p>
           <div className="hero-actions">
             <a className="pill" href="#install">Adopt your CodePet</a>
-            <a className="text-link" href="#playground">Meet the pets <span>→</span></a>
+            <a className="text-link" href="https://cyn30.github.io/codepet/">Play in your browser <span>→</span></a>
           </div>
           <div className="trust-row">
             <span>MIT licensed</span><span>No keylogging</span><span>Local save</span>

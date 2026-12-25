@@ -1,12 +1,8 @@
-# CodePet 中文指南
+# CodePet
 
-<p align="center">
-  <strong>坚持培养编程习惯，养育陪伴桌面宠物。</strong>
-</p>
+[**在线玩 · 不用登录**](https://cyn30.github.io/codepet/) · [桌面版下载](https://github.com/Cyn30/codepet/releases/tag/v0.4.0-alpha.1) · [English](README.md) · [反馈问题](https://github.com/Cyn30/codepet/issues/new)
 
-<p align="center">
-  一只生活在你的桌面上的像素宠物。它会回应你的照顾，并随着真实 GitHub 活动成长。
-</p>
+领养一只趴在屏幕边上的猫或狗。你写代码的时候，它会散步、打瞌睡，偶尔来讨个摸摸。桌面版可以离线养宠物，也可以手动同步 GitHub 活动，换取经验、金币和零食。
 
 <p align="center">
   <a href="https://github.com/Cyn30/codepet/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Cyn30/codepet/actions/workflows/ci.yml/badge.svg"></a>
@@ -17,23 +13,13 @@
   <a href="https://github.com/Cyn30/codepet/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Cyn30/codepet?style=social"></a>
 </p>
 
-<p align="center">
-  <img src="website/public/og.png" alt="CodePet 像素桌面宠物" width="820">
-</p>
+[![像素草地，点击开始游戏](docs/meadow.png)](https://cyn30.github.io/codepet/)
 
-<p align="center">
-  <a href="https://github.com/Cyn30/codepet/releases"><strong>下载 CodePet</strong></a>
-  ·
-  <a href="README.md">English README</a>
-  ·
-  <a href="https://github.com/Cyn30/codepet/issues/new">报告问题</a>
-  ·
-  <a href="CONTRIBUTING.md">参与贡献</a>
-</p>
+### 20 秒能接几颗星？
 
-> **公开测试版：**桌面宠物、自然行为、双宠物家庭、商店、GitHub 奖励、旧存档
-> 迁移和跨平台构建流程已经实现。每次发布前仍应在真实设备上测试安装包。如果
-> Releases 页面暂时没有安装包，请使用下方的源码运行方式。
+在[像素草地](https://cyn30.github.io/codepet/)里选一只猫或狗，点铅笔改名。点击、拖动或按左右键接星星。升到 2 级解锁黄昏，3 级解锁夜景。点「分享宠物」可以把品种、名字和最高分组成挑战链接，发给朋友。
+
+网页小游戏不用账号，进度保存在当前浏览器。桌面版独立存档，GitHub 奖励仅在桌面版提供。
 
 ## 为什么做 CodePet？
 
@@ -58,37 +44,15 @@ CodePet 把持续编程变成一段能直接看见的小小陪伴。宠物会休
 | 🏠 | 笼子与放风 | 可以自由活动、休息、短跑，也可以回到笼子 |
 | 🔒 | 本地优先隐私 | 本地存档、系统钥匙串、无遥测、无键盘监听 |
 
-## 安装
+## 安装桌面版
 
-预构建版本已经包含 Python、Qt 和美术资源，普通用户不需要安装开发工具。
+[公开测试版 v0.4.0-alpha.1](https://github.com/Cyn30/codepet/releases/tag/v0.4.0-alpha.1) 已包含 Python 和 Qt。安装包未签名，系统策略可能拦截。遇到拦截时可以先玩网页版。校验值见同一页的 `SHA256SUMS.txt`。
 
-### macOS
-
-1. 打开 [Releases 页面](https://github.com/Cyn30/codepet/releases)。
-2. 从最新版本下载 `CodePet-macOS.dmg`。
-3. 打开磁盘映像，把 `CodePet.app` 拖入 **Applications（应用程序）**。
-4. 从应用程序文件夹启动 CodePet。
-
-Alpha 安装包可能尚未完成 Apple notarization。如果 macOS 阻止启动，请在应用程序
-文件夹中右键 CodePet，选择“打开”，并且只在确认文件来自本仓库时继续。正式稳定
-版本应使用 Apple Developer ID 签名并完成 notarization。
-
-### Windows
-
-1. 从 [Releases 页面](https://github.com/Cyn30/codepet/releases) 下载 `CodePet-Windows.zip`。
-2. 完整解压压缩包。
-3. 打开解压后的 `CodePet` 文件夹。
-4. 运行 `CodePet.exe`。
-
-请保留整个文件夹，不要单独移动 exe；旁边的 Qt 库也是应用的一部分。
-
-### Linux
-
-1. 从 [Releases 页面](https://github.com/Cyn30/codepet/releases) 下载 `CodePet-Linux.tar.gz`。
-2. 解压压缩包。
-3. 运行 `CodePet/CodePet`。
-
-目前 X11 的透明置顶窗口体验最一致；Wayland 的行为取决于桌面合成器。
+| 系统 | 下载和运行 |
+| --- | --- |
+| Windows x64 | [下载 ZIP](https://github.com/Cyn30/codepet/releases/download/v0.4.0-alpha.1/CodePet-Windows.zip)，完整解压到新文件夹，双击 `CodePet.exe`，保留旁边的 `_internal` 目录。 |
+| macOS · Apple 芯片 | [下载 DMG](https://github.com/Cyn30/codepet/releases/download/v0.4.0-alpha.1/CodePet-macOS.dmg)，打开后把 `CodePet.app` 拖到「应用程序」。 |
+| Linux x64 | [下载 tar.gz](https://github.com/Cyn30/codepet/releases/download/v0.4.0-alpha.1/CodePet-Linux.tar.gz)，解压到新目录后在该目录运行 `./CodePet`。Wayland 的置顶效果取决于合成器。 |
 
 ## 启动后的前三分钟
 

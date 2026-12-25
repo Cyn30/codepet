@@ -1,13 +1,8 @@
 # CodePet
 
-<p align="center">
-  <strong>Keep coding. Raise a friend.</strong>
-</p>
+[**Play in your browser**](https://cyn30.github.io/codepet/) · [Download the desktop app](https://github.com/Cyn30/codepet/releases/tag/v0.4.0-alpha.1) · [中文](README.zh-CN.md) · [Report a bug](https://github.com/Cyn30/codepet/issues/new)
 
-<p align="center">
-  A tiny pixel-art companion that lives on your desktop, reacts to your care,
-  and grows with your GitHub activity.
-</p>
+A little cat or dog lives at the edge of your desktop. It wanders off, naps and sometimes asks for a scratch. Play offline, or sync your GitHub activity to earn XP, coins and the occasional snack.
 
 <p align="center">
   <a href="https://github.com/Cyn30/codepet/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Cyn30/codepet/actions/workflows/ci.yml/badge.svg"></a>
@@ -18,24 +13,13 @@
   <a href="https://github.com/Cyn30/codepet/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Cyn30/codepet?style=social"></a>
 </p>
 
-<p align="center">
-  <img src="website/public/og.png" alt="CodePet pixel-art desktop companion" width="820">
-</p>
+[![Play Pixel Meadow with Mochi and five friends](docs/meadow.png)](https://cyn30.github.io/codepet/)
 
-<p align="center">
-  <a href="https://github.com/Cyn30/codepet/releases"><strong>Download CodePet</strong></a>
-  ·
-  <a href="README.zh-CN.md">Chinese README</a>
-  ·
-  <a href="https://github.com/Cyn30/codepet/issues/new">Report a bug</a>
-  ·
-  <a href="CONTRIBUTING.md">Contribute</a>
-</p>
+### How many stars can you catch in 20 seconds?
 
-> **Public alpha:** the desktop pet, natural behavior system, two-pet household,
-> shop, GitHub rewards, save migration, and cross-platform build pipeline are
-> implemented. Installers should still be tested on real devices before each
-> release. If no packaged release is listed yet, use the source installation below.
+[Pick a pet](https://cyn30.github.io/codepet/), give it a name and hit **Play Star Catch**. Tap, drag or use the arrow keys. Reach level 2 for sunset and level 3 for night. **Share pet** copies a challenge link with the breed, name and score so a friend can try to beat it.
+
+The browser game saves on this device and needs no account. The desktop app has its own save and optional GitHub rewards.
 
 ## Why CodePet?
 
@@ -61,40 +45,15 @@ original. It does **not** monitor your keyboard and does **not** read your sourc
 | 🏠 | Cage and free-roam modes | Let pets explore, rest, run briefly, or return home |
 | 🔒 | Local-first privacy | Local saves, OS keychain credentials, no telemetry, no keyboard tracking |
 
-## Install
+## Install the desktop app
 
-Prebuilt releases include Python, Qt, and the artwork, so regular users do not need
-to install development tools.
+[Public alpha v0.4.0-alpha.1](https://github.com/Cyn30/codepet/releases/tag/v0.4.0-alpha.1) includes Python and Qt. These builds are unsigned. If your device blocks installation, try the [browser game](https://cyn30.github.io/codepet/). Checksums are in `SHA256SUMS.txt` on the release page.
 
-### macOS
-
-1. Open the [Releases page](https://github.com/Cyn30/codepet/releases).
-2. Download `CodePet-macOS.dmg` from the newest release.
-3. Open the disk image and drag `CodePet.app` into **Applications**.
-4. Open CodePet from Applications.
-
-Alpha builds may not yet be notarized. If macOS blocks one, right-click CodePet in
-Applications, select **Open**, and confirm only if you downloaded it from this
-repository. Stable public releases should use Apple Developer ID signing and
-notarization.
-
-### Windows
-
-1. Download `CodePet-Windows.zip` from the [Releases page](https://github.com/Cyn30/codepet/releases).
-2. Extract the entire archive.
-3. Open the extracted `CodePet` directory.
-4. Run `CodePet.exe`.
-
-Keep the whole directory together; the adjacent Qt libraries are required.
-
-### Linux
-
-1. Download `CodePet-Linux.tar.gz` from the [Releases page](https://github.com/Cyn30/codepet/releases).
-2. Extract the archive.
-3. Run `CodePet/CodePet`.
-
-X11 currently provides the most consistent transparent, always-on-top behavior.
-Wayland behavior depends on the compositor.
+| Platform | Download and run |
+| --- | --- |
+| Windows x64 | [Download ZIP](https://github.com/Cyn30/codepet/releases/download/v0.4.0-alpha.1/CodePet-Windows.zip), extract everything into a new folder and run `CodePet.exe`. Keep `_internal` next to it. |
+| macOS · Apple silicon | [Download DMG](https://github.com/Cyn30/codepet/releases/download/v0.4.0-alpha.1/CodePet-macOS.dmg), open it and drag `CodePet.app` into Applications. |
+| Linux x64 | [Download tar.gz](https://github.com/Cyn30/codepet/releases/download/v0.4.0-alpha.1/CodePet-Linux.tar.gz), extract into a new directory and run `./CodePet` there. Always-on-top support varies by Wayland compositor. |
 
 ## Your first three minutes
 
