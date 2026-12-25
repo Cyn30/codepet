@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CodePet · Pixel Meadow</title>
+    <meta
+      name="description"
+      content="Meet six pixel cats and dogs. Feed them, earn their trust and see how many falling stars you can catch in 20 seconds."
+    />
+    <meta
+      property="og:image"
+      content="https://cyn30.github.io/codepet/meadow.png"
+    />
+    <meta
+      property="og:title"
+      content="CodePet · How many stars can your pet catch?"
+    />
+    <meta name="theme-color" content="#fff6de" />
+    <link rel="icon" href="paw.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="garden.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1><img src="paw.svg" alt="" />CodePet</h1>
+      <button id="lang">中文</button>
+      <a
+        id="download"
+        href="https://github.com/Cyn30/codepet/releases/tag/v0.4.0-alpha.1"
+        target="_blank"
+        rel="noopener"
+        ><i data-icon="download"></i
+        ><span data-t="desktop">Desktop app</span></a
+      >
+      <a
+        id="github"
+        href="https://github.com/Cyn30/codepet"
+        target="_blank"
+        rel="noopener"
+        ><i data-icon="star"></i><span data-t="star">Star on GitHub</span></a
+      >
+    </header>
+    <main>
+      <div class="top">
+        <strong
+          ><i data-icon="sun"></i
+          ><span data-t="garden">Pixel Meadow</span></strong
+        >
+        <div>
+          <button id="theme"></button><small id="saved"></small
+          ><button id="share">
+            <i data-icon="share"></i><span data-t="share">Share pet</span>
+          </button>
+        </div>
+      </div>
+      <section class="board">
+        <div id="field" tabindex="0" role="group" aria-label="Pet playground">
+          <canvas id="garden" width="384" height="240"></canvas>
+          <canvas id="pet"></canvas>
+          <div id="bubble" role="status"></div>
+          <div id="clock" hidden>
+            <span id="seconds"></span><span id="score"></span
+            ><button id="stop" aria-label="Stop">×</button>
+          </div>
+          <div id="hint"></div>
+        </div>
+        <section class="panel">
+          <div class="name">
+            <h2 id="name"></h2>
+            <button id="edit" aria-label="Rename">
+              <i data-icon="edit"></i></button
+            ><span id="level"></span>
+          </div>
+          <div class="type"><span id="breed"></span><span id="xp"></span></div>
+          <div id="stats"></div>
+          <div class="actions">
+            <button id="feed">
+              <i data-icon="apple"></i><span data-t="feed">Feed</span>
+            </button>
+            <button id="pat">
+              <i data-icon="heart"></i><span data-t="pat">Pet</span>
+            </button>
+            <button id="nap">
+              <i data-icon="moon"></i><span data-t="nap">Nap</span>
+            </button>
+          </div>
+          <button id="play">
+            <i data-icon="game"></i><span data-t="play">Play Star Catch</span>
+          </button>
+          <small id="record"></small>
+        </section>
+      </section>
+      <div class="row">
+        <h3 data-t="friends">Your companions</h3>
+        <span data-t="switch">Switch pets anytime</span>
+      </div>
+      <section id="friends"></section>
+      <footer>
+        <span data-t="footer"
+          >This browser game saves locally. Raise pets with your GitHub activity
+          in the desktop app.</span
+        >
+        <a href="https://github.com/Cyn30/codepet#readme" data-t="more"
+          >About CodePet ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="modal">
+      <form id="form">
+        <h2 id="prompt"></h2>
+        <p id="details"></p>
+        <input
+          id="value"
+          aria-labelledby="prompt"
+          autocomplete="off"
+          maxlength="16"
+          required
+        />
+        <div>
+          <button id="cancel" type="button"></button><button id="ok"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

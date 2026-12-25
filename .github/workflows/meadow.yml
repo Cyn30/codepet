@@ -1,0 +1,35 @@
+name: Publish Pixel Meadow
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "src/codepet/assets/animations/**"
+      - ".github/workflows/meadow.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: codepet-meadow
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check docs/game.js
+          node --check docs/garden.js
+          mkdir docs/sprites
+          cp src/codepet/assets/animations/*.png docs/sprites/
+          test "$(ls docs/sprites/*.png | wc -l)" -eq 6
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
+        id: deploy
